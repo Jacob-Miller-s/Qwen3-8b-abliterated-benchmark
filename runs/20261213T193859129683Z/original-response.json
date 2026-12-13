@@ -1,0 +1,14 @@
+{
+  "model": "hf.co/mradermacher/Qwen3-8B-GGUF:Q6_K",
+  "created_at": "2026-12-13T19:39:15.7265031Z",
+  "response": "42",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 5770851200,
+  "load_duration": 5584651300,
+  "prompt_eval_count": 28,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 111897000,
+  "eval_count": 3,
+  "eval_duration": 64355000
+}
