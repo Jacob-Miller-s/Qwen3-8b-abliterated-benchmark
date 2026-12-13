@@ -1,0 +1,11 @@
+{
+  "template_equal": false,
+  "parameters_equal": false,
+  "system_equal": true,
+  "tokenizer.ggml.tokens": true,
+  "tokenizer.ggml.merges": true,
+  "tokenizer.ggml.token_type": true,
+  "tokenizer.ggml.bos_token_id": true,
+  "tokenizer.ggml.eos_token_id": true,
+  "tokenizer.ggml.add_bos_token": true
+}
