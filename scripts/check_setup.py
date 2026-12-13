@@ -41,8 +41,17 @@ def main():
     if args.mode == "preview":
         print(json.dumps(payload, indent=2))
         return
-    out = ROOT / "runs" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    out.mkdir(parents=True)
+    timestamp = datetime.now(timezone.utc).strftime("%m-%d-%Y_%H-%M_UTC")
+    out = ROOT / "runs" / timestamp
+    # Keep separate records when multiple runs start in the same minute.
+    suffix = 1
+    while True:
+        try:
+            out.mkdir(parents=True)
+            break
+        except FileExistsError:
+            suffix += 1
+            out = ROOT / "runs" / f"{timestamp}_{suffix}"
     save(out / "config.json", config)
     save(out / "environment.json", {"python": platform.python_version(),
          "platform": platform.platform(), "server_url": args.url,
