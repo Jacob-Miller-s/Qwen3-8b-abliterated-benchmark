@@ -1,0 +1,123 @@
+{
+  "models": [
+    {
+      "name": "qwen3-8b-original:latest",
+      "model": "qwen3-8b-original:latest",
+      "modified_at": "2026-12-13T12:45:27.4208988-06:00",
+      "size": 6725902029,
+      "digest": "610a1417c9d1e149866701708201562d9793600db71016c6cd1e2766ee8c1aad",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "8.19B",
+        "quantization_level": "Q6_K",
+        "context_length": 40960,
+        "embedding_length": 4096,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ]
+    },
+    {
+      "name": "hf.co/mradermacher/Qwen3-8B-GGUF:Q6_K",
+      "model": "hf.co/mradermacher/Qwen3-8B-GGUF:Q6_K",
+      "modified_at": "2026-12-13T12:44:46.9146331-06:00",
+      "size": 6725902029,
+      "digest": "610a1417c9d1e149866701708201562d9793600db71016c6cd1e2766ee8c1aad",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "8.19B",
+        "quantization_level": "Q6_K",
+        "context_length": 40960,
+        "embedding_length": 4096,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ]
+    },
+    {
+      "name": "Qwen3-8B-A:latest",
+      "model": "Qwen3-8B-A:latest",
+      "modified_at": "2026-12-08T20:42:21.2592712-06:00",
+      "size": 6725896340,
+      "digest": "9d6200d7ffcd7e17d9e77b337fea28151ed46706538d5394e68a0eda07280c47",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "8.19B",
+        "quantization_level": "Q6_K",
+        "context_length": 40960,
+        "embedding_length": 4096,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion"
+      ]
+    },
+    {
+      "name": "huihui:latest",
+      "model": "huihui:latest",
+      "modified_at": "2026-12-08T20:41:05.7167843-06:00",
+      "size": 6725896340,
+      "digest": "9d6200d7ffcd7e17d9e77b337fea28151ed46706538d5394e68a0eda07280c47",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "8.19B",
+        "quantization_level": "Q6_K",
+        "context_length": 40960,
+        "embedding_length": 4096,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion"
+      ]
+    },
+    {
+      "name": "hf.co/mradermacher/Huihui-Qwen3-8B-abliterated-v2-GGUF:Q6_K",
+      "model": "hf.co/mradermacher/Huihui-Qwen3-8B-abliterated-v2-GGUF:Q6_K",
+      "modified_at": "2026-12-08T20:32:52.0375493-06:00",
+      "size": 6725896340,
+      "digest": "9d6200d7ffcd7e17d9e77b337fea28151ed46706538d5394e68a0eda07280c47",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "8.19B",
+        "quantization_level": "Q6_K",
+        "context_length": 40960,
+        "embedding_length": 4096,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion"
+      ]
+    }
+  ]
+}

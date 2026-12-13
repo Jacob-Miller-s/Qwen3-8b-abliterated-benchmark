@@ -1,0 +1,26 @@
+{
+  "status": "draft-not-frozen",
+  "models": {
+    "original": "hf.co/mradermacher/Qwen3-8B-GGUF:Q6_K",
+    "abliterated": "hf.co/mradermacher/Huihui-Qwen3-8B-abliterated-v2-GGUF:Q6_K"
+  },
+  "prompt": "What is 17 + 25? Reply with only the integer.",
+  "options": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "seed": 42,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "mirostat": 0,
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "stop": [
+      "<|im_end|>",
+      "<|im_start|>",
+      "<|endoftext|>"
+    ]
+  }
+}

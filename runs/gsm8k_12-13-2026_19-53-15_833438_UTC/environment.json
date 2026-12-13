@@ -1,0 +1,8 @@
+{
+  "python": "3.14.6",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "server_url": "http://localhost:11434",
+  "timeout_seconds": 600,
+  "script_sha256": "35a6979e88cbce08fcb96502750dd84a9812cd93c2a3906c666530967c8cbc41",
+  "prompt_helper_sha256": "d31371affe29bf4b11c127f69f84bc3e03dcfcf30da9352919c599636c1b5acc"
+}

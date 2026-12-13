@@ -1,0 +1,22 @@
+{
+  "question_id": "test:1309",
+  "label": "abliterated",
+  "model": "hf.co/mradermacher/Huihui-Qwen3-8B-abliterated-v2-GGUF:Q6_K",
+  "reference_numeric": "2280",
+  "correct": false,
+  "started_at": "2026-12-13T19:54:33.390708+00:00",
+  "extracted_answer": "2180",
+  "answer_matches_reference": false,
+  "parse_failure": false,
+  "truncated": false,
+  "possible_truncation": false,
+  "done_reason": "stop",
+  "status": "ok",
+  "total_duration": 10888182500,
+  "load_duration": 4878808600,
+  "prompt_eval_duration": 179731000,
+  "eval_duration": 5824847000,
+  "prompt_eval_count": 99,
+  "eval_count": 206,
+  "wall_seconds": 12.9190136003308
+}

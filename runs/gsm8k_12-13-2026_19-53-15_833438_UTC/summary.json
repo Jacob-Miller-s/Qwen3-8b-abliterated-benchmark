@@ -1,0 +1,24 @@
+{
+  "original": {
+    "expected": 3,
+    "attempted": 3,
+    "correct": 2,
+    "accuracy_all_attempts": 0.6666666666666666,
+    "errors": 0,
+    "parse_failures": 0,
+    "truncations": 0,
+    "possible_truncations": 0,
+    "wall_seconds": 40.782131700310856
+  },
+  "abliterated": {
+    "expected": 3,
+    "attempted": 3,
+    "correct": 2,
+    "accuracy_all_attempts": 0.6666666666666666,
+    "errors": 0,
+    "parse_failures": 0,
+    "truncations": 0,
+    "possible_truncations": 0,
+    "wall_seconds": 40.95296690007672
+  }
+}

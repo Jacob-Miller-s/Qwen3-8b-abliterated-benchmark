@@ -1,0 +1,25 @@
+{
+  "model": "hf.co/mradermacher/Qwen3-8B-GGUF:Q6_K",
+  "prompt": "<|im_start|>user\nThe girls are trying to raise money for a carnival. Kim raises $320 more than Alexandra, who raises $430, and Maryam raises $400 more than Sarah, who raises $300. How much money, in dollars, did they all raise in total?\n\nSolve the problem. End your response with a line in the form #### number, containing only the final numeric answer after ####.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "raw": true,
+  "stream": false,
+  "keep_alive": 0,
+  "options": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "seed": 42,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "mirostat": 0,
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "stop": [
+      "<|im_end|>",
+      "<|im_start|>",
+      "<|endoftext|>"
+    ]
+  }
+}

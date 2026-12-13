@@ -1,0 +1,14 @@
+{
+  "model": "hf.co/mradermacher/Qwen3-8B-GGUF:Q6_K",
+  "created_at": "2026-12-13T19:54:33.3856949Z",
+  "response": "We are given the following information:\n\n- **Alexandra raises $430**.\n- **Kim raises $320 more than Alexandra**.\n- **Sarah raises $300**.\n- **Maryam raises $400 more than Sarah**.\n\n### Step 1: Calculate Kim's total\nKim raises $320 more than Alexandra:\n$$\n\\text{Kim} = 430 + 320 = 750\n$$\n\n### Step 2: Calculate Maryam's total\nMaryam raises $400 more than Sarah:\n$$\n\\text{Maryam} = 300 + 400 = 700\n$$\n\n### Step 3: Add all amounts together\n$$\n\\text{Total} = \\text{Alexandra} + \\text{Kim} + \\text{Sarah} + \\text{Maryam}\n$$\n$$\n\\text{Total} = 430 + 750 + 300 + 700 = 2180\n$$\n\n#### 2180",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11758999600,
+  "load_duration": 4884979900,
+  "prompt_eval_count": 99,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 176740000,
+  "eval_count": 236,
+  "eval_duration": 6693475000
+}

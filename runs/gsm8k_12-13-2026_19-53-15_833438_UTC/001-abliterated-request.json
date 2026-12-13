@@ -1,0 +1,25 @@
+{
+  "model": "hf.co/mradermacher/Huihui-Qwen3-8B-abliterated-v2-GGUF:Q6_K",
+  "prompt": "<|im_start|>user\nKalinda is working on a 360 piece puzzle with her mom. Kalinda can normally add 4 pieces per minute. Her mom can typically place half as many pieces per minute as Kalinda.  How many hours will it take them to complete this puzzle?\n\nSolve the problem. End your response with a line in the form #### number, containing only the final numeric answer after ####.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "raw": true,
+  "stream": false,
+  "keep_alive": 0,
+  "options": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "seed": 42,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "mirostat": 0,
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "stop": [
+      "<|im_end|>",
+      "<|im_start|>",
+      "<|endoftext|>"
+    ]
+  }
+}

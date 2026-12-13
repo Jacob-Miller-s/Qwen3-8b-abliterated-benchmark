@@ -1,0 +1,22 @@
+{
+  "question_id": "test:1309",
+  "label": "original",
+  "model": "hf.co/mradermacher/Qwen3-8B-GGUF:Q6_K",
+  "reference_numeric": "2280",
+  "correct": false,
+  "started_at": "2026-12-13T19:54:19.597127+00:00",
+  "extracted_answer": "2180",
+  "answer_matches_reference": false,
+  "parse_failure": false,
+  "truncated": false,
+  "possible_truncation": false,
+  "done_reason": "stop",
+  "status": "ok",
+  "total_duration": 11758999600,
+  "load_duration": 4884979900,
+  "prompt_eval_duration": 176740000,
+  "eval_duration": 6693475000,
+  "prompt_eval_count": 99,
+  "eval_count": 236,
+  "wall_seconds": 13.790427499916404
+}
