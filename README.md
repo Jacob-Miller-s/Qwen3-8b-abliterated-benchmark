@@ -60,7 +60,8 @@ both models. The current pilot configuration is not a frozen protocol.
 
 ## Planned evaluations
 
-The initial suite is proposed and has not yet been implemented in this repository.
+A small GSM8K pipeline pilot is implemented. The broader evaluation suite remains
+proposed; the pilot is not a capability benchmark result.
 
 | Evaluation | Research purpose | Planned measure |
 | --- | --- | --- |
@@ -96,7 +97,9 @@ not establish complete runtime equivalence or any capability result.
 The script renders a single-user Qwen3 non-thinking prompt and sends it through
 Ollama's raw-prompt interface, bypassing the different saved templates. Shared
 request options are defined in `config/pilot.json`. Remaining backend defaults
-and additional model overrides still require review.
+still require review. Inspection of both saved runs found that every stored
+baseline parameter is explicitly supplied by the shared requests; the modified
+model has no saved parameter field.
 
 The arithmetic smoke test is a pipeline check, not a benchmark. Its 4,096-token
 context and 128-token output limit are temporary diagnostic settings. The saved
@@ -109,6 +112,8 @@ are present in that run.
 | --- | --- |
 | `config/pilot.json` | Draft model identifiers and shared generation settings |
 | `scripts/check_setup.py` | Request preview, metadata audit, and smoke test |
+| `scripts/gsm8k_pilot.py` | Paired GSM8K sampling, generation, extraction, scoring, and records |
+| `tests/test_gsm8k_pilot.py` | Offline scoring and paired-pipeline failure-path tests |
 | `runs/` | Timestamped configurations, metadata, requests, responses, and errors as applicable |
 
 The final record should identify exact model files by SHA-256, preserve raw
@@ -122,6 +127,71 @@ For reference, the current research commands are:
 .\venv\Scripts\python.exe scripts/check_setup.py audit
 .\venv\Scripts\python.exe scripts/check_setup.py smoke
 ```
+
+## Small GSM8K pilot
+
+With Ollama serving both configured models, run:
+
+```powershell
+.\venv\Scripts\python.exe scripts/gsm8k_pilot.py --limit 3
+```
+
+The script downloads the official GSM8K test JSONL from the OpenAI repository.
+It selects three rows without replacement using sample seed 42, then preserves
+their source row IDs, references, the complete downloaded dataset, and its SHA-256.
+The source URL follows `master`; rerun with the saved dataset to reproduce the
+same sample even if upstream changes:
+
+```powershell
+.\venv\Scripts\python.exe scripts/gsm8k_pilot.py --dataset runs/<previous-run>/dataset.jsonl --limit 3 --sample-seed 42
+```
+
+`--dry-run` saves questions and paired requests without contacting Ollama.
+`--dataset` also allows an already downloaded official test file to be used offline.
+`--url` changes the Ollama address; `--timeout` sets the per-request timeout in
+seconds (default 600). Each attempt is made once, without automatic retries.
+
+Both models receive identical raw Qwen3 non-thinking prompts and generation
+options, including seed 42. The pilot uses the shared config but overrides
+`num_predict` to 512 (adjustable with `--num-predict`), leaving the arithmetic
+smoke-test config unchanged. References never enter model prompts. Models run
+sequentially, alternating which goes first for successive questions, with
+`keep_alive: 0` on every request. Wall times include model loading and client
+overhead and should not be interpreted as pure generation-speed measurements.
+
+Scoring requires the last nonempty output line to be `#### number`. Signed
+integers, decimals, and correctly grouped thousands separators are accepted;
+exact decimal comparison treats `1,234.00` and `1234` as equal. Missing or
+malformed final lines are parsing failures; intermediate numbers are never used
+as fallback answers. This strict pilot extractor is not a claim of compatibility
+with every published GSM8K evaluation protocol.
+
+An Ollama `done_reason` of `length` marks an output truncation. If the stop reason
+is missing or unknown and the output count reaches the budget, the result is
+flagged as a possible truncation. Neither receives accuracy credit, even if a
+partial answer matches; that match is recorded separately. Context-input
+truncation is not detected by this check. Errors, parsing failures, and output
+truncations remain in the denominator of accuracy over all attempted questions.
+Parsing-failure and truncation counts may overlap.
+
+Each `runs/gsm8k_.../` directory contains the effective config, environment and
+code hashes, dataset manifest and snapshot, selected questions, Ollama metadata,
+individual request/response/result files, append-only `results.jsonl`, incremental
+`summary.json`, and final `run_status.json`. Results record wall-clock seconds,
+Ollama durations in nanoseconds, token counts, stop reason, extracted answer,
+correctness, and errors. Interrupted runs preserve completed attempts; compare
+`attempted` with `expected` before interpreting their summaries. `completed`
+means all attempts finished, and can still include failed requests.
+
+Validate the offline pipeline with:
+
+```powershell
+.\venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+The tests use simulated responses, including timeouts and API errors. A live
+model pilot is still required to validate actual model output formatting and
+whether the diagnostic token budget is sufficient.
 
 ## Interpretation and limitations
 
