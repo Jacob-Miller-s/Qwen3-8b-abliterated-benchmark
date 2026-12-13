@@ -1,11 +1,17 @@
 import json
-from pathlib import Path
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from gsm8k_pilot import extract_answer, load_questions, run_pairs, score_response, summarize
+from gsm8k_pilot import (
+    extract_answer,
+    load_questions,
+    run_pairs,
+    score_response,
+    summarize,
+)
 
 
 class PilotTests(unittest.TestCase):

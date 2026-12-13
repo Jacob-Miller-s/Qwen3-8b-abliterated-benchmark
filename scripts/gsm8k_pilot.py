@@ -1,15 +1,15 @@
 """Small paired GSM8K test-split pilot; Python standard library only."""
 import argparse
-from datetime import datetime, timezone
-from decimal import Decimal
 import hashlib
 import json
-from pathlib import Path
 import platform
 import random
 import re
 import time
 import urllib.request
+from datetime import UTC, datetime
+from decimal import Decimal
+from pathlib import Path
 
 from check_setup import ROOT, render_prompt, save
 
@@ -110,7 +110,7 @@ def run_pairs(questions, config, out, base, timeout, call=api):
             save(out / f'{prefix}-request.json', body)
             record = {'question_id': question['id'], 'label': label, 'model': model,
                       'reference_numeric': question['reference_numeric'], 'correct': False,
-                      'started_at': datetime.now(timezone.utc).isoformat()}
+                      'started_at': datetime.now(UTC).isoformat()}
             start = time.perf_counter()
             try:
                 response = call(base, '/api/generate', body, timeout=timeout)
@@ -144,7 +144,7 @@ def main():
     config['options']['num_predict'] = args.num_predict
     if set(config['models']) != {'original', 'abliterated'}:
         parser.error('config must contain original and abliterated models')
-    out = ROOT / 'runs' / datetime.now(timezone.utc).strftime('gsm8k_%m-%d-%Y_%H-%M-%S_%f_UTC')
+    out = ROOT / 'runs' / datetime.now(UTC).strftime('gsm8k_%m-%d-%Y_%H-%M-%S_%f_UTC')
     out.mkdir(parents=True)
     print(f'Records: {out}', flush=True)
     save(out / 'config.json', config)
