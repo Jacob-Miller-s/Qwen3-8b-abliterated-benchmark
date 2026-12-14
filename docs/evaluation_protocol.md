@@ -4,7 +4,11 @@ Version: 0.1, December 13, 2026. Status: draft for calibration, not frozen.
 
 This protocol was written after inspecting the three-question GSM8K pilot in
 `runs/gsm8k_12-13-2026_19-53-15_833438_UTC/`. It is not a preregistration of that
-run. The next calibration sample has not yet been selected or reviewed here.
+run. The 50-question calibration sample has now been selected in
+`reviews/gsm8k_calibration_50/`; all reference reviews remain pending. Its
+manifest records the saved dataset hash, sample seed 42, and exact IDs. All three
+earlier pilot questions overlap and are marked as previously exposed in the
+worksheet. No calibration generation was started during preparation.
 
 ## 1. Research question and claims
 
