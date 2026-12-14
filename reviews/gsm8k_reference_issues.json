@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "draft-annotations-not-applied-to-primary-scoring",
+  "dataset_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "review_scope": "One reference issue found during inspection of the three-question pilot; not a full dataset review.",
+  "issues": [
+    {
+      "question_id": "test:1309",
+      "source_run": "runs/gsm8k_12-13-2026_19-53-15_833438_UTC",
+      "status": "reference_error",
+      "original_reference_numeric": "2280",
+      "proposed_reference_numeric": "2180",
+      "justification": "Alexandra raises 430; Kim raises 430 + 320 = 750; Sarah raises 300; Maryam raises 300 + 400 = 700. Total: 430 + 750 + 300 + 700 = 2180. The supplied reference incorrectly uses 400 instead of Sarah's 300 in its final sum.",
+      "reviewer": "ChatGPT assistant",
+      "review_type": "AI-assisted arithmetic review",
+      "review_date": "2026-12-13",
+      "model_outputs_seen_before_review": true,
+      "human_confirmation": "pending",
+      "primary_results_modified": false
+    }
+  ]
+}

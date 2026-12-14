@@ -108,6 +108,11 @@ are present in that run.
 
 ## Research records
 
+The [draft evaluation protocol](docs/evaluation_protocol.md) defines the research
+scope, primary scoring, reference review, and failure-handling rules. The
+[reference issue log](reviews/gsm8k_reference_issues.json) preserves annotations
+separately from original dataset and run records.
+
 | Location | Purpose |
 | --- | --- |
 | `config/pilot.json` | Draft model identifiers and shared generation settings |
@@ -189,9 +194,14 @@ Validate the offline pipeline with:
 .\venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-The tests use simulated responses, including timeouts and API errors. A live
-model pilot is still required to validate actual model output formatting and
-whether the diagnostic token budget is sufficient.
+The tests use simulated responses, including timeouts and API errors. The live
+three-question pilot in `runs/gsm8k_12-13-2026_19-53-15_833438_UTC/` completed all
+six requests without parsing failures or output truncations. Both models scored
+2/3 against the original references. Post-output inspection identified an
+incorrect reference for `test:1309`; both models answered 2180, while the stored
+reference is 2280. The proposed correction is logged separately and awaits human
+confirmation. The three-question pilot does not establish that the diagnostic
+token budget is sufficient for a larger sample.
 
 ## Interpretation and limitations
 
